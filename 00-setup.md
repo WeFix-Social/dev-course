@@ -1,103 +1,105 @@
-# 00 Setup on Windows (half a day, with your mentor)
+# 00 Setup auf Windows (ein halber Tag, zusammen mit deinem Mentor)
 
-**Goal:** a Windows machine where you can run the app, build the course project and use Claude Code. Do this together with your mentor. This is where beginners get stuck most often, and it is not your fault.
+**Ziel:** Ein Windows-Rechner, auf dem du die App starten, das Kursprojekt bauen und Claude Code nutzen kannst. Mach das zusammen mit deinem Mentor. Hier bleiben Anfänger am häufigsten hängen. Das ist nicht deine Schuld.
 
-**Why so many tools?** Our tools are made for Linux. Windows can run a real Linux inside it (WSL ★). You will use Windows for the browser and VS Code, and the Linux part (called "Ubuntu") for the terminal, Git, Bun and Claude.
+**Warum so viele Werkzeuge?** Unsere Werkzeuge sind für Linux gebaut. Windows kann ein echtes Linux in sich laufen lassen (WSL ★). Du nutzt Windows für den Browser und VS Code, und den Linux-Teil („Ubuntu“) für Terminal, Git, Bun und Claude.
 
-## Two terminals: do not mix them up
+**Hinweis zu Menüs:** Menü- und Knopfnamen unten sind auf Englisch angegeben. Auf einem deutschen Windows oder in einem deutschen Docker heißen sie anders. Wo es hilft, steht die deutsche Entsprechung dabei. Wenn du etwas nicht findest, frag Claude oder deinen Mentor.
 
-| Name | Looks like | Used for |
+## Zwei Terminals: nicht verwechseln
+
+| Name | Sieht so aus | Wofür |
 | --- | --- | --- |
-| **PowerShell** (Windows) | `PS C:\Users\you>` | Only step 1 (installing WSL). |
-| **Ubuntu** (Linux in Windows) | `you@PC:~$` | **Everything else.** |
+| **PowerShell** (Windows) | `PS C:\Users\du>` | Nur Schritt 1 (WSL installieren). |
+| **Ubuntu** (Linux in Windows) | `du@PC:~$` | **Alles andere.** |
 
-Every command in this guide says which one to use. If a command fails with "command not found", check first that you are in the right terminal.
+Bei jedem Befehl steht, welches Terminal du nimmst. Wenn ein Befehl mit „command not found“ (Befehl nicht gefunden) scheitert, prüfe zuerst, ob du im richtigen Terminal bist.
 
-## Before you start
+## Bevor du anfängst
 
-- Windows 11, or Windows 10 version 22H2 or newer. (Check: Start → "winver".)
-- Admin rights on the computer. Ask IT if you do not have them.
-- At least 16 GB RAM is comfortable. 8 GB works but can be slow with Docker.
-- About 20 GB of free disk space.
-- **Virtualization must be on** (a BIOS/UEFI setting, usually already on). Check: Task Manager → Performance → CPU → "Virtualization: Enabled". If it says Disabled, ask your mentor or IT.
-- Your mentor has given you: a Claude login, an invitation to our GitHub organization, and the repo address.
+- Windows 11, oder Windows 10 ab Version 22H2. (Prüfen: Start → „winver“ eintippen.)
+- Admin-Rechte auf dem Rechner. Frag die IT, wenn du keine hast.
+- Mindestens 16 GB Arbeitsspeicher (RAM) sind bequem. Mit 8 GB geht es, kann aber mit Docker langsam sein.
+- Etwa 20 GB freier Speicherplatz.
+- **Virtualisierung muss an sein** (eine BIOS/UEFI-Einstellung, meist schon aktiv). Prüfen: Task-Manager → Leistung → CPU → „Virtualisierung: Aktiviert“ (Virtualization: Enabled). Steht dort „Deaktiviert“, frag deinen Mentor oder die IT.
+- Dein Mentor hat dir gegeben: einen Claude-Zugang, eine Einladung in unsere GitHub-Organisation und die Adresse des Repos.
 
-## Step 1: Install WSL and Ubuntu (PowerShell)
+## Schritt 1: WSL und Ubuntu installieren (PowerShell)
 
-1. Click Start, type "PowerShell", right-click it and choose **Run as administrator**.
-2. Run:
+1. Klick auf Start, tippe „PowerShell“, klick mit der rechten Maustaste darauf und wähle **Als Administrator ausführen** (Run as administrator).
+2. Führe aus:
 
    ```powershell
    wsl --install
    ```
 
-3. Restart the computer when asked. After the restart, an Ubuntu window opens and finishes the install (a few minutes).
-4. Ubuntu asks for a **username** and a **password**. Use a short username, lowercase, no spaces. The password does not show while you type (this is normal). Write it down. You need it for `sudo`.
-5. Check it worked. In PowerShell:
+3. Starte den Rechner neu, wenn du dazu aufgefordert wirst. Nach dem Neustart öffnet sich ein Ubuntu-Fenster und schließt die Installation ab (ein paar Minuten).
+4. Ubuntu fragt nach einem **Benutzernamen** (username) und einem **Passwort**. Nimm einen kurzen Benutzernamen, klein geschrieben, ohne Leerzeichen. Das Passwort wird beim Tippen nicht angezeigt (das ist normal). Schreib es dir auf. Du brauchst es für `sudo`.
+5. Prüfe, ob es geklappt hat. In PowerShell:
 
    ```powershell
    wsl -l -v
    ```
 
-   You should see `Ubuntu` with `VERSION 2`.
+   Du solltest `Ubuntu` mit `VERSION 2` sehen.
 
-If it fails, see "Common problems" below. The official guide is [learn.microsoft.com/windows/wsl/install](https://learn.microsoft.com/windows/wsl/install).
+Wenn es nicht klappt, siehe „Häufige Probleme“ unten. Die offizielle Anleitung (auf Deutsch wählbar) ist [learn.microsoft.com/windows/wsl/install](https://learn.microsoft.com/windows/wsl/install).
 
-## Step 2: Windows Terminal (optional but nice)
+## Schritt 2: Windows Terminal (optional, aber praktisch)
 
-Windows 11 has it already. On Windows 10, install "Windows Terminal" from the Microsoft Store. It opens PowerShell and Ubuntu in tabs. From now on, open an **Ubuntu tab** (the little arrow next to the `+`).
+Windows 11 hat es schon. Unter Windows 10 installierst du „Windows Terminal“ aus dem Microsoft Store. Es öffnet PowerShell und Ubuntu in Tabs. Ab jetzt öffnest du einen **Ubuntu-Tab** (der kleine Pfeil neben dem `+`).
 
-## Step 3: Docker Desktop
+## Schritt 3: Docker Desktop
 
-Docker ★ runs our database in a container ★.
+Docker ★ führt unsere Datenbank in einem Container ★ aus.
 
-1. Download Docker Desktop from [docker.com](https://www.docker.com/products/docker-desktop/) and install it. Keep "Use WSL 2 instead of Hyper-V" selected. Docker Desktop is free for small companies. Your mentor confirms the license.
-2. Start Docker Desktop and wait until it says "Engine running".
-3. Open **Settings → Resources → WSL integration**. Switch on **Ubuntu**. Click "Apply & restart".
-4. Check in the **Ubuntu** terminal:
+1. Lade Docker Desktop von [docker.com](https://www.docker.com/products/docker-desktop/) herunter und installiere es. Lass „Use WSL 2 instead of Hyper-V“ ausgewählt. Docker Desktop ist für kleine Firmen kostenlos. Dein Mentor bestätigt die Lizenz.
+2. Starte Docker Desktop und warte, bis dort „Engine running“ steht.
+3. Öffne **Settings → Resources → WSL integration** (Einstellungen → Ressourcen → WSL-Integration). Schalte **Ubuntu** ein. Klick auf „Apply & restart“.
+4. Prüfe im **Ubuntu**-Terminal:
 
    ```bash
    docker run --rm hello-world
    ```
 
-   You should see "Hello from Docker!".
+   Du solltest „Hello from Docker!“ sehen.
 
-Docker Desktop must be running whenever you work with the database. If a command says it cannot connect to the Docker daemon, start Docker Desktop.
+Docker Desktop muss laufen, wann immer du mit der Datenbank arbeitest. Sagt ein Befehl, er könne den Docker-Daemon nicht erreichen, starte Docker Desktop.
 
-## Step 4: VS Code
+## Schritt 4: VS Code
 
-1. Install [VS Code](https://code.visualstudio.com/) on Windows.
-2. Open VS Code, go to Extensions (left bar) and install **WSL** (by Microsoft).
-3. Later, from the **Ubuntu** terminal, you open a folder with `code .`. VS Code opens in Windows but works on the Linux files. The bottom-left corner shows "WSL: Ubuntu".
+1. Installiere [VS Code](https://code.visualstudio.com/) auf Windows.
+2. Öffne VS Code, geh zu den Erweiterungen (Extensions, linke Leiste) und installiere **WSL** (von Microsoft).
+3. Später öffnest du im **Ubuntu**-Terminal einen Ordner mit `code .`. VS Code öffnet sich in Windows, arbeitet aber mit den Linux-Dateien. Unten links steht „WSL: Ubuntu“.
 
-## Step 5: Tools inside Ubuntu
+## Schritt 5: Werkzeuge in Ubuntu
 
-Run these in the **Ubuntu** terminal, one block at a time.
+Führe das im **Ubuntu**-Terminal aus, Block für Block.
 
-**Basic packages:**
+**Basispakete:**
 
 ```bash
 sudo apt update && sudo apt install -y git curl unzip build-essential
 ```
 
-(It asks for your Ubuntu password.)
+(Es fragt nach deinem Ubuntu-Passwort.)
 
-**Tell Git who you are** (use your real name and your work email):
+**Sag Git, wer du bist** (echter Name und deine Firmen-E-Mail):
 
 ```bash
-git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
+git config --global user.name "Dein Name"
+git config --global user.email "du@example.com"
 git config --global init.defaultBranch main
 git config --global core.autocrlf input
 ```
 
-**Bun** (runs our JavaScript and TypeScript tools):
+**Bun** (führt unsere JavaScript- und TypeScript-Werkzeuge aus):
 
 ```bash
 curl -fsSL https://bun.sh/install | bash
 ```
 
-Close the Ubuntu tab and open a new one. Then check with `bun --version`.
+Schließe den Ubuntu-Tab und öffne einen neuen. Prüfe dann mit `bun --version`.
 
 **Claude Code:**
 
@@ -105,39 +107,39 @@ Close the Ubuntu tab and open a new one. Then check with `bun --version`.
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-Close and reopen the terminal, then run `claude --version`. The install commands for Bun and Claude Code change from time to time. If one fails, open the official page ([Claude Code setup](https://docs.claude.com/en/docs/claude-code/setup), [bun.sh](https://bun.sh)) and use the Linux/WSL command from there.
+Schließe das Terminal und öffne es neu, dann führe `claude --version` aus. Die Installationsbefehle für Bun und Claude Code ändern sich ab und zu. Wenn einer scheitert, öffne die offizielle Seite ([Claude Code Setup](https://docs.claude.com/en/docs/claude-code/setup), [bun.sh](https://bun.sh)) und nimm den Linux/WSL-Befehl von dort.
 
-## Step 6: Connect to GitHub
+## Schritt 6: Mit GitHub verbinden
 
-We use an SSH key ★ so GitHub knows your computer. In the **Ubuntu** terminal:
+Wir nutzen einen SSH-Schlüssel (SSH key ★), damit GitHub deinen Rechner erkennt. Im **Ubuntu**-Terminal:
 
 ```bash
-ssh-keygen -t ed25519 -C "you@example.com"
+ssh-keygen -t ed25519 -C "du@example.com"
 ```
 
-Press Enter three times (default file, no passphrase for now). Then show the public key:
+Drücke dreimal Enter (Standarddatei, vorerst keine Passphrase). Zeige dann den öffentlichen Schlüssel an:
 
 ```bash
 cat ~/.ssh/id_ed25519.pub
 ```
 
-Copy the whole line (it starts with `ssh-ed25519`). On GitHub: your avatar → **Settings → SSH and GPG keys → New SSH key**, paste it, save. Test:
+Kopiere die ganze Zeile (sie beginnt mit `ssh-ed25519`). Auf GitHub: dein Avatar → **Settings → SSH and GPG keys → New SSH key** (Einstellungen → SSH- und GPG-Schlüssel → Neuer SSH-Schlüssel), einfügen, speichern. Teste:
 
 ```bash
 ssh -T git@github.com
 ```
 
-The first time it asks "Are you sure you want to continue connecting?" Type `yes`. You should see "Hi <your-name>! You've successfully authenticated".
+Beim ersten Mal fragt es „Are you sure you want to continue connecting?“ Tippe `yes`. Du solltest „Hi <dein-name>! You've successfully authenticated“ sehen.
 
-## Step 7: Get the repo and log in to Claude
+## Schritt 7: Repo holen und bei Claude anmelden
 
-1. Make a projects folder **inside Linux**, not in `C:\`:
+1. Lege einen Projektordner **innerhalb von Linux** an, nicht unter `C:\`:
 
    ```bash
    mkdir -p ~/projects && cd ~/projects
    ```
 
-2. Clone the repo (your mentor gives you the address):
+2. Klone das Repo (die Adresse bekommst du von deinem Mentor):
 
    ```bash
    git clone git@github.com:ORG/REPO.git
@@ -145,52 +147,52 @@ The first time it asks "Are you sure you want to continue connecting?" Type `yes
    code .
    ```
 
-3. In the VS Code terminal (or Ubuntu), start Claude:
+3. Starte Claude im VS-Code-Terminal (oder in Ubuntu):
 
    ```bash
    claude
    ```
 
-   On first start it asks you to log in. It prints a link. If no browser opens, copy the link into your Windows browser, log in, and paste the code back into the terminal.
+   Beim ersten Start fragt es nach der Anmeldung. Es zeigt einen Link. Öffnet sich kein Browser, kopiere den Link in deinen Windows-Browser, melde dich an und füge den Code zurück ins Terminal ein.
 
-4. Follow the repo's README to install and start the app. Your mentor helps with this part.
+4. Folge der README des Repos, um die App zu installieren und zu starten. Dein Mentor hilft dir bei diesem Teil.
 
-**Golden rule:** keep all your projects in `~/projects` inside Ubuntu. Never work in `/mnt/c/...` (your Windows C: drive). It is very slow and breaks tools.
+**Goldene Regel:** Halte alle deine Projekte in `~/projects` innerhalb von Ubuntu. Arbeite nie unter `/mnt/c/...` (dein Windows-Laufwerk C:). Das ist sehr langsam und macht Werkzeuge kaputt.
 
-## First question to Claude
+## Erste Frage an Claude
 
-In the repo folder, start `claude` and ask:
+Starte im Repo-Ordner `claude` und frag:
 
 ```
-/how does a user sign up on this platform? Explain in simple English, short.
+/how meldet sich ein Nutzer auf dieser Plattform an? Erkläre es in einfachem Deutsch, kurz.
 ```
 
-Claude reads the code and answers with file names. Open one of the files it mentions in VS Code.
+Claude liest den Code und antwortet mit Dateinamen. Öffne eine der genannten Dateien in VS Code.
 
-## Common problems
+## Häufige Probleme
 
-| Problem | What to try |
+| Problem | Das kannst du versuchen |
 | --- | --- |
-| `wsl --install` says virtualization is disabled | Turn on virtualization (VT-x / AMD-V / SVM) in the BIOS. Ask IT or your mentor. |
-| `wsl -l -v` shows VERSION 1 | `wsl --set-version Ubuntu 2` in PowerShell. |
-| Ubuntu window closes right away | Run `wsl` in PowerShell and read the error. Paste it into Claude. |
-| `docker: command not found` in Ubuntu | Docker Desktop is not running, or WSL integration for Ubuntu is off (Step 3, point 3). |
-| `Cannot connect to the Docker daemon` | Start Docker Desktop and wait for "Engine running". |
-| `bun: command not found` / `claude: command not found` | Close and reopen the Ubuntu tab. Still failing? Run `echo $PATH` and ask Claude or your mentor. |
-| `Permission denied (publickey)` with GitHub | The SSH key is not on GitHub, or you copied it incompletely. Repeat Step 6. |
-| `port is already allocated` (5432) | Another Postgres is running. Run `docker ps`, then `docker stop <name>` for the old one. |
-| Everything is very slow | Your project is on `/mnt/c/`. Move it to `~/projects`. Also check that Docker is not using all memory (Docker Desktop → Settings → Resources). |
-| Strange `^M` or line-ending errors | Run `git config --global core.autocrlf input`, then clone the repo again. |
-| The app is running in Ubuntu, but the browser cannot open it | Use `http://localhost:PORT` in the **Windows** browser. If it fails, use `http://127.0.0.1:PORT`. |
+| `wsl --install` meldet, Virtualisierung sei deaktiviert | Schalte die Virtualisierung (VT-x / AMD-V / SVM) im BIOS ein. Frag die IT oder deinen Mentor. |
+| `wsl -l -v` zeigt VERSION 1 | `wsl --set-version Ubuntu 2` in PowerShell. |
+| Das Ubuntu-Fenster schließt sich sofort | Führe `wsl` in PowerShell aus und lies die Fehlermeldung. Kopiere sie in Claude. |
+| `docker: command not found` in Ubuntu | Docker Desktop läuft nicht, oder die WSL-Integration für Ubuntu ist aus (Schritt 3, Punkt 3). |
+| `Cannot connect to the Docker daemon` | Starte Docker Desktop und warte auf „Engine running“. |
+| `bun: command not found` / `claude: command not found` | Schließe den Ubuntu-Tab und öffne ihn neu. Klappt es immer noch nicht? Führe `echo $PATH` aus und frag Claude oder deinen Mentor. |
+| `Permission denied (publickey)` bei GitHub | Der SSH-Schlüssel ist nicht auf GitHub, oder du hast ihn unvollständig kopiert. Wiederhole Schritt 6. |
+| `port is already allocated` (5432) | Es läuft schon ein anderes Postgres. Führe `docker ps` aus, dann `docker stop <name>` für das alte. |
+| Alles ist sehr langsam | Dein Projekt liegt unter `/mnt/c/`. Verschiebe es nach `~/projects`. Prüfe auch, ob Docker den ganzen Arbeitsspeicher belegt (Docker Desktop → Settings → Resources). |
+| Seltsame `^M`- oder Zeilenende-Fehler (line endings) | Führe `git config --global core.autocrlf input` aus und klone das Repo noch einmal. |
+| Die App läuft in Ubuntu, aber der Browser öffnet sie nicht | Nimm `http://localhost:PORT` im **Windows**-Browser. Klappt das nicht, nimm `http://127.0.0.1:PORT`. |
 
-If you are stuck for more than 15 minutes, copy the full error message into Claude and say: "I am a beginner on Windows with WSL. What does this mean and what is the first thing to try?" If that does not help, ask your mentor.
+Wenn du länger als 15 Minuten feststeckst, kopiere die komplette Fehlermeldung in Claude und sag: „Ich bin Anfänger, nutze Windows mit WSL. Was bedeutet das, und was probiere ich als Erstes?“ Hilft das nicht, frag deinen Mentor.
 
-## Done when
+## Fertig, wenn
 
-- [ ] `wsl -l -v` shows Ubuntu, VERSION 2.
-- [ ] In Ubuntu, these all work: `git --version`, `docker run --rm hello-world`, `bun --version`, `claude --version`.
-- [ ] `ssh -T git@github.com` greets you by name.
-- [ ] The repo is cloned in `~/projects` and opens in VS Code with "WSL: Ubuntu" in the corner.
-- [ ] The app runs and you can open it in your browser.
-- [ ] You asked Claude one question about the repo and opened one file it named.
-- [ ] You can open a terminal, change folders (`cd`), list files (`ls`) and show where you are (`pwd`).
+- [ ] `wsl -l -v` zeigt Ubuntu, VERSION 2.
+- [ ] In Ubuntu funktionieren alle vier: `git --version`, `docker run --rm hello-world`, `bun --version`, `claude --version`.
+- [ ] `ssh -T git@github.com` begrüßt dich mit deinem Namen.
+- [ ] Das Repo ist in `~/projects` geklont und öffnet sich in VS Code mit „WSL: Ubuntu“ in der Ecke.
+- [ ] Die App läuft und du kannst sie in deinem Browser öffnen.
+- [ ] Du hast Claude eine Frage zum Repo gestellt und eine der genannten Dateien geöffnet.
+- [ ] Du kannst ein Terminal öffnen, Ordner wechseln (`cd`), Dateien auflisten (`ls`) und anzeigen, wo du bist (`pwd`).

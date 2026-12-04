@@ -1,51 +1,51 @@
-# Step 1: Skeleton
+# Schritt 1: Grundgerüst (Skeleton)
 
-**Goal:** a SvelteKit app that talks to a Postgres database in Docker. The first page shows the time from the database.
+**Ziel:** Eine SvelteKit-App, die mit einer Postgres-Datenbank in Docker spricht. Die erste Seite zeigt die Uhrzeit aus der Datenbank.
 
-## Learn first (30 minutes)
+## Erst lernen (30 Minuten)
 
-Do the first part of the [official Svelte tutorial](https://svelte.dev/tutorial) ("Basic Svelte": introduction and reactivity). Check that it uses runes like `$state`. That is the only style we use.
+Mach den ersten Teil des [offiziellen Svelte-Tutorials](https://svelte.dev/tutorial) („Basic Svelte“: Einführung und Reaktivität). Prüfe, dass es Runes wie `$state` benutzt. Das ist der einzige Stil, den wir verwenden.
 
-## What you need to understand
+## Das musst du verstehen
 
-- **Docker container ★:** a small isolated computer that runs the database. Start and stop it with `docker compose up -d` and `docker compose down`.
-- **Environment file (`.env`) ★:** settings like the database address. It is never committed to git, because it can contain secrets. We commit a `.env.example` with fake values.
-- **Server code vs browser code:** in SvelteKit, files named `+page.server.ts` run only on the server. That is where database code lives. The browser never sees it.
+- **Docker-Container (Container) ★:** ein kleiner, abgeschotteter Rechner, der die Datenbank ausführt. Starten und Stoppen geht mit `docker compose up -d` und `docker compose down`.
+- **Umgebungsdatei (Environment File, `.env`) ★:** Einstellungen wie die Adresse der Datenbank. Sie wird nie in Git eingecheckt, weil sie Geheimnisse enthalten kann. Wir checken eine `.env.example` mit erfundenen Werten ein.
+- **Server-Code und Browser-Code:** In SvelteKit laufen Dateien mit dem Namen `+page.server.ts` nur auf dem Server. Dort steht der Datenbank-Code. Der Browser sieht ihn nie.
 
-## Task for Claude
+## Aufgabe für Claude
 
-Copy this, then adapt it:
+Kopiere das und passe es an:
 
 ```
-I am a beginner and want to build a small tracker app with SvelteKit (Svelte 5, TypeScript, Bun) and Postgres 17 running in Docker.
-Create a new project folder "fall-tracker" in my Ubuntu home with:
-- a SvelteKit app (use `bunx sv create`, TypeScript, Playwright, no ORM)
-- a docker-compose.yml with Postgres 17, a named volume, port 5432
-- .env.example and .gitignore that excludes .env
-- the `postgres` npm package, and a src/lib/server/db.ts that reads DATABASE_URL
-- a home page whose server load function runs `select now()` and shows the result
-Please show me a plan first and explain each file in one sentence. Do not write code yet.
+Ich bin Anfänger und will eine kleine Tracker-App mit SvelteKit (Svelte 5, TypeScript, Bun) und Postgres 17 in Docker bauen.
+Lege in meinem Ubuntu-Home einen neuen Projektordner "fall-tracker" an mit:
+- einer SvelteKit-App (nimm `bunx sv create`, TypeScript, Playwright, kein ORM)
+- einer docker-compose.yml mit Postgres 17, einem benannten Volume, Port 5432
+- einer .env.example und einer .gitignore, die .env ausschließt
+- dem npm-Paket `postgres` und einer src/lib/server/db.ts, die DATABASE_URL liest
+- einer Startseite, deren Server-load-Funktion `select now()` ausführt und das Ergebnis anzeigt
+Zeig mir zuerst einen Plan und erkläre jede Datei in einem Satz. Schreib noch keinen Code.
 ```
 
-## Check it yourself
+## Selbst prüfen
 
-1. Start the database: `docker compose up -d`. Then `docker ps` shows a Postgres container.
-2. Copy `.env.example` to `.env` and start the app (`bun run dev`).
-3. Open the page. It shows the time from the database.
-4. **Break it:** stop the database (`docker compose down`) and reload the page. What happens? Start it again.
-5. Open `psql` inside the container: `docker compose exec db psql -U postgres`. Run `select now();`. Same answer?
+1. Starte die Datenbank: `docker compose up -d`. Dann zeigt `docker ps` einen Postgres-Container.
+2. Kopiere `.env.example` nach `.env` und starte die App (`bun run dev`).
+3. Öffne die Seite. Sie zeigt die Zeit aus der Datenbank.
+4. **Mach es kaputt:** Stoppe die Datenbank (`docker compose down`) und lade die Seite neu. Was passiert? Starte sie wieder.
+5. Öffne `psql` im Container: `docker compose exec db psql -U postgres`. Führe `select now();` aus. Gleiche Antwort?
 
-## Put it in git
+## In Git ablegen
 
-Create a GitHub repo (your mentor tells you where). Push, then open a first PR. Mark it as draft until you are happy.
+Lege ein GitHub-Repo an (dein Mentor sagt dir, wo). Pushe und öffne einen ersten PR. Lass ihn Entwurf (Draft), bis du zufrieden bist.
 
-## Done when
+## Fertig, wenn
 
-- [ ] The page shows the database time.
-- [ ] You can say which file reads the database address and why `.env` is not in git.
-- [ ] You saw the error when the database is down and can explain it.
+- [ ] Die Seite zeigt die Zeit aus der Datenbank.
+- [ ] Du kannst sagen, welche Datei die Datenbank-Adresse liest und warum `.env` nicht in Git ist.
+- [ ] Du hast den Fehler gesehen, wenn die Datenbank aus ist, und kannst ihn erklären.
 
-## Ask Claude (explanations)
+## Frag Claude (Erklärungen)
 
-- "What is the difference between `+page.svelte` and `+page.server.ts`?"
-- "What does `docker compose up -d` do, word by word?"
+- „Was ist der Unterschied zwischen `+page.svelte` und `+page.server.ts`?“
+- „Was macht `docker compose up -d`, Wort für Wort?“

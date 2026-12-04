@@ -1,44 +1,44 @@
-# Step 3: Read data
+# Schritt 3: Daten lesen (Read)
 
-**Goal:** a list page and a detail page that show data from the database, using `JOIN` and `GROUP BY`.
+**Ziel:** Eine Listenseite und eine Detailseite, die Daten aus der Datenbank zeigen, mit `JOIN` und `GROUP BY`.
 
-## Learn first (1 hour)
+## Erst lernen (1 Stunde)
 
-The [official Svelte tutorial](https://svelte.dev/tutorial), "Basic SvelteKit": routing, loading data, and params. Focus on `load` functions and dynamic routes like `/households/[id]`.
+Das [offizielle Svelte-Tutorial](https://svelte.dev/tutorial), „Basic SvelteKit“: Routing, Daten laden und Parameter. Konzentriere dich auf `load`-Funktionen und dynamische Routen wie `/households/[id]`.
 
-## What you need to understand
+## Das musst du verstehen
 
-- **`load` function:** runs on the server before the page shows. It returns data that the page receives as `data`.
-- **Dynamic route:** `src/routes/households/[id]/+page.server.ts` handles `/households/42`. The `42` is `params.id`.
-- **JOIN:** combines rows from two tables (a child and its household).
-- **GROUP BY + COUNT:** one row per group, with a count. For example one row per household with the number of children.
-- **N+1 problem:** running one query per row in a loop. It is slow. One JOIN or one grouped query is better.
+- **`load`-Funktion:** läuft auf dem Server, bevor die Seite erscheint. Sie gibt Daten zurück, die die Seite als `data` bekommt.
+- **Dynamische Route (Dynamic Route):** `src/routes/households/[id]/+page.server.ts` bearbeitet `/households/42`. Die `42` ist `params.id`.
+- **JOIN:** verbindet Zeilen aus zwei Tabellen (ein Kind und sein Haushalt).
+- **GROUP BY + COUNT:** eine Zeile pro Gruppe, mit einer Anzahl. Zum Beispiel eine Zeile pro Haushalt mit der Anzahl der Kinder.
+- **N+1-Problem:** eine Abfrage pro Zeile in einer Schleife. Das ist langsam. Ein JOIN oder eine gruppierte Abfrage ist besser.
 
-## Task for Claude
+## Aufgabe für Claude
 
 ```
-In my fall-tracker project, build two pages:
-1. "/" lists all households with: name, number of children, number of documents with status "missing". Use ONE SQL query with LEFT JOIN and GROUP BY, not a query per household.
-2. "/households/[id]" shows one household with its children (name, age in years) and its documents (type, status). Return 404 if the id does not exist.
-Use Svelte 5 runes only. All SQL goes through src/lib/server/db.ts and uses parameters, never string concatenation.
-Plan first. Explain the SQL query for the list page line by line in simple English.
+Baue in meinem fall-tracker-Projekt zwei Seiten:
+1. "/" listet alle Haushalte mit: Name, Anzahl der Kinder, Anzahl der Dokumente mit Status "missing". Nimm EINE SQL-Abfrage mit LEFT JOIN und GROUP BY, nicht eine Abfrage pro Haushalt.
+2. "/households/[id]" zeigt einen Haushalt mit seinen Kindern (Name, Alter in Jahren) und seinen Dokumenten (type, status). Gib 404 zurück, wenn die id nicht existiert.
+Nur Svelte-5-Runes. Alles SQL läuft über src/lib/server/db.ts und nutzt Parameter, niemals zusammengesetzte Strings.
+Erst planen. Erkläre die SQL-Abfrage der Listenseite Zeile für Zeile in einfachem Deutsch.
 ```
 
-## Check it yourself
+## Selbst prüfen
 
-1. Compare the list page with the database. Pick three households and check the numbers in `psql`.
-2. **Edge cases:** a household with no children, a household with no documents. Does it show `0`, or does it disappear? (A plain `JOIN` hides it. A `LEFT JOIN` keeps it.)
-3. Open `/households/999999`. You should see a 404 page.
-4. Open `/households/abc`. What happens? A good app answers with a clear error, not a crash.
-5. Search the diff for any SQL built with `+` or backticks around user input.
+1. Vergleiche die Listenseite mit der Datenbank. Such dir drei Haushalte aus und prüfe die Zahlen in `psql`.
+2. **Randfälle (Edge Cases):** ein Haushalt ohne Kinder, ein Haushalt ohne Dokumente. Steht dort `0`, oder verschwindet der Haushalt? (Ein einfacher `JOIN` versteckt ihn. Ein `LEFT JOIN` behält ihn.)
+3. Öffne `/households/999999`. Du solltest eine 404-Seite sehen.
+4. Öffne `/households/abc`. Was passiert? Eine gute App antwortet mit einem klaren Fehler, nicht mit einem Absturz.
+5. Such im Diff nach SQL, das mit `+` oder Backticks um Nutzereingaben gebaut ist.
 
-## Ask Claude (explanations)
+## Frag Claude (Erklärungen)
 
-- "Explain the difference between JOIN and LEFT JOIN with a children and households example."
-- "What is the N+1 problem? Show me where it could happen in this project."
+- „Erkläre den Unterschied zwischen JOIN und LEFT JOIN an einem Beispiel mit Kindern und Haushalten.“
+- „Was ist das N+1-Problem? Zeig mir, wo es in diesem Projekt auftreten könnte.“
 
-## Done when
+## Fertig, wenn
 
-- [ ] Both pages show correct data, checked against `psql`.
-- [ ] Households without children or documents still appear.
-- [ ] You can explain the list query in your own words.
+- [ ] Beide Seiten zeigen richtige Daten, gegen `psql` geprüft.
+- [ ] Haushalte ohne Kinder oder Dokumente erscheinen weiterhin.
+- [ ] Du kannst die Listenabfrage in eigenen Worten erklären.

@@ -1,62 +1,62 @@
-# 05 Project: Fall-Tracker (weeks 4–6)
+# 05 Projekt: Fall-Tracker (Woche 4–6)
 
-**Goal:** build a small web app with SvelteKit and Postgres, with tests and CI, together with Claude. You use everything from the earlier chapters.
+**Ziel:** Du baust mit SvelteKit und Postgres eine kleine Web-App, mit Tests und CI, gemeinsam mit Claude. Dabei nutzt du alles aus den früheren Kapiteln.
 
-**Important:** this is a **separate sandbox project** in your own GitHub repo, not our real repo. It uses **fake data only**. You cannot break anything real.
+**Wichtig:** Das ist ein **eigenes Sandbox-Projekt** (Sandbox = Spielwiese) in deinem eigenen GitHub-Repo, nicht in unserem echten Repo. Es nutzt **nur erfundene Daten**. Du kannst nichts Echtes kaputt machen.
 
-## What you build
+## Was du baust
 
-A tracker for Kindergeld-style cases:
+Ein Tracker für Kindergeld-Fälle:
 
 - `households`: id, name, created_at
 - `children`: id, household_id, first_name, birth_date
 - `documents`: id, household_id, type (Geburtsurkunde, Mietvertrag, …), status (missing, received, approved), received_at
 
-Pages:
+Seiten:
 
-1. **List:** all households, with the number of children and the number of missing documents.
-2. **Detail:** one household with its children and documents.
-3. **Add and edit:** forms to create a household, add a child, change a document status.
-4. **Dashboard:** counts per status, and the households that wait longest for a document.
+1. **Liste (List):** alle Haushalte, mit der Anzahl der Kinder und der Anzahl fehlender Dokumente.
+2. **Detail:** ein Haushalt mit seinen Kindern und Dokumenten.
+3. **Anlegen und Ändern (Add and edit):** Formulare, um einen Haushalt anzulegen, ein Kind hinzuzufügen und den Status eines Dokuments zu ändern.
+4. **Dashboard:** Anzahl je Status und die Haushalte, die am längsten auf ein Dokument warten.
 
-One small calculation: the estimated monthly Kindergeld per household (children × a rate). The rate lives in a table, not in code. Ask your mentor for the current amount.
+Eine kleine Berechnung: das geschätzte monatliche Kindergeld je Haushalt (Kinder × ein Satz). Der Satz steht in einer Tabelle, nicht im Code. Frag deinen Mentor nach dem aktuellen Betrag.
 
 ## Stack
 
-SvelteKit with Svelte 5 and TypeScript, Bun (inside WSL), Postgres 17 in Docker, the `postgres` package with **plain SQL** (no ORM), `bun test`, Playwright, GitHub Actions.
+SvelteKit mit Svelte 5 und TypeScript, Bun (in WSL), Postgres 17 in Docker, das Paket `postgres` mit **reinem SQL** (kein ORM), `bun test`, Playwright, GitHub Actions.
 
-## The six steps
+## Die sechs Schritte
 
-| Step | Chapter | You learn |
+| Schritt | Kapitel | Du lernst |
 | --- | --- | --- |
-| 1 | [Skeleton](./step-1-skeleton.md) | Docker, env files, how app and database connect |
-| 2 | [Schema](./step-2-schema.md) 👀 | Keys, constraints, migrations |
-| 3 | [Read data](./step-3-read.md) | SELECT, JOIN, GROUP BY, SvelteKit `load` |
-| 4 | [Write data](./step-4-write.md) 👀 | INSERT/UPDATE, validation, form actions |
-| 5 | [Safety and speed](./step-5-safety-and-speed.md) | Transactions, indexes, `EXPLAIN` |
-| 6 | [Test and ship](./step-6-test-and-ship.md) 👀 | Tests, CI, PR review |
+| 1 | [Grundgerüst (Skeleton)](./step-1-skeleton.md) | Docker, Env-Dateien, wie App und Datenbank verbunden sind |
+| 2 | [Schema](./step-2-schema.md) 👀 | Schlüssel, Constraints, Migrationen |
+| 3 | [Daten lesen (Read)](./step-3-read.md) | SELECT, JOIN, GROUP BY, SvelteKit `load` |
+| 4 | [Daten schreiben (Write)](./step-4-write.md) 👀 | INSERT/UPDATE, Validierung, Form Actions |
+| 5 | [Sicherheit und Tempo (Safety and speed)](./step-5-safety-and-speed.md) | Transaktionen, Indizes, `EXPLAIN` |
+| 6 | [Testen und ausliefern (Test and ship)](./step-6-test-and-ship.md) 👀 | Tests, CI, PR-Review |
 
-👀 = your mentor reviews your PR here (30–45 minutes).
+👀 = Dein Mentor prüft hier deinen PR (30–45 Minuten).
 
-## The loop for every step
+## Der Ablauf für jeden Schritt
 
-1. **Write the task** in the four-part format from chapter 03 (problem, expected result, example, "plan first").
-2. **Read Claude's plan.** Change it if needed.
-3. **Let Claude implement.** Read the diff.
-4. **Explain it back** in one paragraph, to Claude or your mentor. If you cannot, ask Claude to explain again until you can.
-5. **Run it and check it yourself** in the browser and in `psql`.
-6. **One PR per step**, opened as a draft, with a short description in your own words.
+1. **Schreib die Aufgabe** im Vier-Teile-Format aus Kapitel 03 (Problem, erwartetes Ergebnis, Beispiel, „erst planen“).
+2. **Lies Claudes Plan.** Ändere ihn, wenn nötig.
+3. **Lass Claude umsetzen.** Lies den Diff.
+4. **Erkläre es zurück** in einem Absatz, an Claude oder deinen Mentor. Wenn du es nicht kannst, lass dir von Claude so lange erklären, bis du es kannst.
+5. **Starte es und prüfe selbst** im Browser und in `psql`.
+6. **Ein PR pro Schritt**, zuerst als Entwurf (Draft), mit einer kurzen Beschreibung in deinen eigenen Worten.
 
-## The three checks you must always do yourself
+## Die drei Prüfungen, die du immer selbst machst
 
-Claude gets these wrong often enough:
+Claude macht hier oft genug Fehler:
 
-- **Parameterized queries.** User input goes into queries as parameters (`sql\`... WHERE id = ${id}\``), never glued into the text. Search the diff for string concatenation in SQL.
-- **Rules in the database.** Important rules (not null, valid status, a child needs a household) live in the schema, not only in the form.
-- **Tests that can fail.** Break the code on purpose and see the test go red.
+- **Parametrisierte Abfragen (Parameterized Queries).** Eingaben des Nutzers gehören als Parameter in die Abfrage (`sql\`... WHERE id = ${id}\``), niemals in den Text geklebt. Such im Diff nach zusammengesetzten Strings im SQL.
+- **Regeln in der Datenbank.** Wichtige Regeln (nicht leer, gültiger Status, ein Kind braucht einen Haushalt) stehen im Schema, nicht nur im Formular.
+- **Tests, die fehlschlagen können.** Mach den Code absichtlich kaputt und sieh zu, wie der Test rot wird.
 
-## Rules for this project
+## Regeln für dieses Projekt
 
-- Fake data only. No real names, no real documents.
-- Everything in git. Small commits, one PR per step.
-- If you are stuck for more than 30 minutes, ask your mentor.
+- Nur erfundene Daten. Keine echten Namen, keine echten Dokumente.
+- Alles in Git. Kleine Commits, ein PR pro Schritt.
+- Wenn du länger als 30 Minuten feststeckst, frag deinen Mentor.

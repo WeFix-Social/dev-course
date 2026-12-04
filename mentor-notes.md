@@ -1,40 +1,40 @@
-# Mentor notes
+# Mentor-Notizen
 
-For the developer who guides the learner. About 4–5 hours in total over six weeks.
+Für die Entwicklerin oder den Entwickler, die oder der die Lernenden begleitet. Insgesamt etwa 4–5 Stunden über sechs Wochen.
 
-## Your tasks
+## Deine Aufgaben
 
-| When | What | Time |
+| Wann | Was | Zeit |
 | --- | --- | --- |
-| Before week 1 | Do [00 Setup](./00-setup.md) together. Add the learner to GitHub. Give the exact install commands (they change) | half a day |
-| Week 3 | Pick a tiny ticket for chapter 03. Review the draft PR | 45 min |
-| Project step 2 👀 | Review schema PR. Ask the review questions | 30–45 min |
-| Project step 4 👀 | Review the write-path PR. Check injection test and validation | 30–45 min |
-| Project step 6 👀 | Final review and merge | 45 min |
-| Weekly | A 30-minute check-in. What did you learn, where are you stuck? | 30 min × 6 |
-| After | Discuss the write-up from chapter 06 and pick the first real ticket | 30 min |
+| Vor Woche 1 | [00 Setup](./00-setup.md) gemeinsam machen. Lernende in GitHub aufnehmen. Die genauen Installationsbefehle mitgeben (sie ändern sich) | halber Tag |
+| Woche 3 | Ein winziges Ticket für Kapitel 03 aussuchen. Den Entwurfs-PR (Draft PR) prüfen | 45 Min. |
+| Projekt Schritt 2 👀 | Schema-PR prüfen. Die Prüffragen stellen | 30–45 Min. |
+| Projekt Schritt 4 👀 | PR mit den Schreibzugriffen prüfen. Injection-Test und Validierung kontrollieren | 30–45 Min. |
+| Projekt Schritt 6 👀 | Abschlussprüfung und Merge | 45 Min. |
+| Wöchentlich | 30 Minuten Check-in. Was hast du gelernt, wo hängst du? | 30 Min. × 6 |
+| Danach | Den Vergleich aus Kapitel 06 besprechen und das erste echte Ticket aussuchen | 30 Min. |
 
-## Before you start
+## Bevor du startest
 
-- Run through project step 1 yourself on a Windows machine, if you can. WSL, Docker and Bun are where problems appear. Fix the instructions in this folder.
-- Check that all external links still work and that the Svelte tutorial uses runes.
-- Look up the current Kindergeld amount for the `rates` seed.
-- Create the sandbox repo (an org repo is best) and give the learner write access. Do not give access to production systems, Vault or real data.
+- Geh Projekt-Schritt 1 selbst auf einem Windows-Rechner durch, wenn möglich. WSL, Docker und Bun sind die Stellen, an denen Probleme auftreten. Korrigiere die Anleitung in diesem Ordner.
+- Prüfe, ob alle externen Links noch funktionieren und ob das Svelte-Tutorial Runes (runes) verwendet.
+- Such den aktuellen Kindergeld-Betrag für die `rates`-Testdaten (Seed) heraus.
+- Lege das Sandbox-Repo an (am besten ein Repo in der Organisation) und gib den Lernenden Schreibrechte. Gib keinen Zugriff auf Produktionssysteme, Vault oder echte Daten.
 
-## What to look for in reviews
+## Worauf du bei Reviews achtest
 
-- Can they explain the diff in their own words? That matters more than whether the code is perfect.
-- SQL always parameterized. Constraints in the schema. Tests that can fail.
-- Claude "fixed the test instead of the code": ask them to show you the exact lines.
-- Small PRs. One step per PR.
+- Können sie den Diff in eigenen Worten erklären? Das ist wichtiger als perfekter Code.
+- SQL immer parametrisiert (parameterized). Regeln (Constraints) im Schema. Tests, die fehlschlagen können.
+- Claude hat „den Test statt den Code repariert“: Lass dir die genauen Zeilen zeigen.
+- Kleine PRs. Ein Schritt pro PR.
 
-## Safety
+## Sicherheit
 
-- Fake data only. Real user data never goes into a Claude session (see `.claude/rules/pii-requesty.md`).
-- The learner works only in the sandbox repo until chapter 06. Real tickets start with you picking the ticket and reviewing the PR.
+- Nur erfundene Daten. Echte Nutzerdaten gehören nie in eine Claude-Sitzung (siehe `.claude/rules/pii-requesty.md`).
+- Die Lernenden arbeiten bis Kapitel 06 nur im Sandbox-Repo. Echte Tickets beginnen damit, dass du das Ticket aussuchst und den PR prüfst.
 
-## Adjust freely
+## Frei anpassbar
 
-- If they know JavaScript already, skip the first part of chapter 01.
-- If chapter 05 goes fast, add an extra step: login with a password hash, or a CSV export.
-- If it goes slowly, drop step 5 part B (index) and keep the transaction.
+- Wenn jemand schon JavaScript kann, überspring den ersten Teil von Kapitel 01.
+- Wenn Kapitel 05 schnell geht, füg einen Extra-Schritt hinzu: Login mit Passwort-Hash oder ein CSV-Export.
+- Wenn es langsam geht, lass Schritt 5 Teil B (Index) weg und behalte die Transaktion.

@@ -1,56 +1,56 @@
-# 01 TypeScript (weeks 1–2)
+# 01 TypeScript (Woche 1–2)
 
-**Goal:** read TypeScript and understand type errors. You do not need to master it. Claude writes most of the code, but you must be able to see what it means.
+**Ziel:** Du kannst TypeScript lesen und verstehst Typfehler (Type Errors). Du musst es nicht perfekt beherrschen. Claude schreibt den größten Teil des Codes, aber du musst sehen können, was er bedeutet.
 
-## Why types matter for you
+## Warum Typen für dich wichtig sind
 
-TypeScript is JavaScript with labels on data: "this is a text", "this is a number", "this is a child with a name and a birth date". The computer checks the labels before the app runs. Most mistakes an agent makes show up as type errors, so reading them is a core skill.
+TypeScript ist JavaScript mit Etiketten auf den Daten: „das ist ein Text“, „das ist eine Zahl“, „das ist ein Kind mit Namen und Geburtsdatum“. Der Computer prüft die Etiketten, bevor die App läuft. Viele Fehler, die ein Agent macht, zeigen sich als Typfehler. Sie lesen zu können ist deshalb eine Kernfähigkeit.
 
-## Step 1: JavaScript basics (only if needed)
+## Schritt 1: JavaScript-Grundlagen (nur falls nötig)
 
-If words like variable, function, array and object are new, spend 3–4 hours on [javascript.info, Part 1](https://javascript.info/first-steps). Read the chapters on variables, data types, functions, objects and arrays. Skip the rest.
+Wenn dir Wörter wie Variable, Funktion (Function), Array und Objekt (Object) neu sind, nimm dir 3–4 Stunden für [javascript.info, Teil 1](https://javascript.info/first-steps). Lies die Kapitel zu Variablen, Datentypen, Funktionen, Objekten und Arrays. Den Rest kannst du überspringen. Die Seite ist auf Englisch. Wenn du etwas nicht verstehst, frag Claude: „Erkläre mir das auf Deutsch.“
 
-Quick test: can you say what this prints?
+Kurzer Test: Kannst du sagen, was hier ausgegeben wird?
 
 ```js
 const kinder = [{ name: 'Mia', alter: 4 }, { name: 'Tom', alter: 7 }]
 console.log(kinder.filter((k) => k.alter > 5).map((k) => k.name))
 ```
 
-(Answer: `['Tom']`. If you are unsure, ask Claude to explain it line by line.)
+(Antwort: `['Tom']`. Wenn du unsicher bist, lass dir den Code von Claude Zeile für Zeile erklären.)
 
-## Step 2: Total TypeScript, Beginner's TypeScript
+## Schritt 2: Total TypeScript, Beginner's TypeScript
 
-Work through [Beginner's TypeScript](https://www.totaltypescript.com/tutorials/beginners-typescript). It is free and interactive. Each exercise has a short explanation, a task and a solution.
+Arbeite [Beginner's TypeScript](https://www.totaltypescript.com/tutorials/beginners-typescript) durch. Der Kurs ist kostenlos und interaktiv. Jede Übung hat eine kurze Erklärung, eine Aufgabe und eine Lösung. **Der Kurs ist auf Englisch.** Das ist okay: Die Sätze sind kurz, und Claude hilft dir beim Übersetzen und Erklären. Sag einfach: „Erkläre mir das auf Deutsch.“
 
 Plan:
 
-- **Week 1:** the first half of the exercises.
-- **Week 2:** the second half, plus the practice below.
+- **Woche 1:** die erste Hälfte der Übungen.
+- **Woche 2:** die zweite Hälfte, plus die Praxisaufgabe unten.
 
-Rules while you work:
+Regeln beim Arbeiten:
 
-- Try each exercise yourself for 10 minutes before you look at the solution.
-- If you do not understand a solution, ask Claude: "Explain this TypeScript solution in simple English. What would go wrong without the type?"
-- Keep a file `notes.md` with 1–2 sentences per exercise, in your own words.
+- Probiere jede Übung 10 Minuten selbst, bevor du in die Lösung schaust.
+- Wenn du eine Lösung nicht verstehst, frag Claude: „Erkläre mir diese TypeScript-Lösung in einfachem Deutsch. Was würde ohne den Typ schiefgehen?“
+- Führe eine Datei `notes.md` mit 1–2 Sätzen pro Übung, in deinen eigenen Worten.
 
-## Step 3: Practice in our repo
+## Schritt 3: Praxis in unserem Repo
 
-Pick a small file in our repo (ask Claude: "Show me a small, simple TypeScript file in this repo that a beginner can read"). Then:
+Such dir eine kleine Datei in unserem Repo aus (frag Claude: „Zeig mir eine kleine, einfache TypeScript-Datei in diesem Repo, die ein Anfänger lesen kann“). Dann:
 
-1. Ask Claude to explain it line by line.
-2. Find three types in it and say what each one describes.
-3. Ask Claude to **break a type on purpose** in a copy of the file and show you the error message.
-4. Read the error. Say in one sentence what it means.
+1. Lass sie dir von Claude Zeile für Zeile erklären.
+2. Finde drei Typen darin und sag, was jeder beschreibt.
+3. Bitte Claude, **einen Typ absichtlich kaputt zu machen** (in einer Kopie der Datei) und dir die Fehlermeldung zu zeigen.
+4. Lies die Fehlermeldung. Sag in einem Satz, was sie bedeutet.
 
-Then run `bun run check` (our type check) and look at what a clean run prints.
+Führe dann `bun run check` aus (unsere Typprüfung) und schau dir an, wie ein sauberer Lauf aussieht.
 
-## Words you should know after this chapter
+## Wörter, die du nach diesem Kapitel kennen solltest
 
-type, interface, string, number, boolean, array, object, union (`'a' | 'b'`), optional (`?`), `null` / `undefined`, generic (`Array<string>`), type error.
+Typ (Type), Schnittstelle (Interface), string (Text), number (Zahl), boolean (Wahrheitswert), Array (Liste), Objekt, Union (`'a' | 'b'`, „entweder … oder …“), optional (`?`), `null` / `undefined`, Generic (`Array<string>`), Typfehler (Type Error).
 
-## Done when
+## Fertig, wenn
 
-- [ ] You finished the Beginner's TypeScript exercises.
-- [ ] Your `notes.md` has an entry for each exercise.
-- [ ] You explained one real type error from our repo to your mentor (or to Claude, as if it were your mentor).
+- [ ] Du hast die Übungen aus Beginner's TypeScript abgeschlossen.
+- [ ] Deine `notes.md` hat zu jeder Übung einen Eintrag.
+- [ ] Du hast deinem Mentor (oder Claude, so als wäre es dein Mentor) einen echten Typfehler aus unserem Repo erklärt.

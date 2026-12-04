@@ -1,48 +1,48 @@
-# 02 Git and GitHub (week 3, short)
+# 02 Git und GitHub (Woche 3, kurz)
 
-**Goal:** understand how changes travel from an idea to production, and read a diff. You will not need advanced Git. Claude runs most Git commands. You need the mental model.
+**Ziel:** Du verstehst, wie Änderungen von einer Idee bis in die Produktion (Production) kommen, und du kannst einen Diff lesen. Fortgeschrittenes Git brauchst du nicht. Claude führt die meisten Git-Befehle aus. Du brauchst das Gesamtbild.
 
-## The mental model
+## Das Gesamtbild
 
-- **Repository (repo) ★:** the project folder, with its full history.
-- **Commit ★:** a saved snapshot with a message. History is a chain of commits.
-- **Branch ★:** your own line of commits. You change things there without touching `main`, the shared version.
-- **Pull request (PR) ★:** a request to merge your branch into `main`. People review it, and automatic checks run.
-- **Diff ★:** the list of changes: red lines removed, green lines added. **Reading diffs is your most important skill.**
-- **CI ★:** automatic checks that run on every PR (type check, tests).
-- **Merge ★:** your branch becomes part of `main`. For us, a merge to `main` is deployed to production.
+- **Repository (Repo) ★:** der Projektordner mit der kompletten Änderungshistorie.
+- **Commit ★:** ein gespeicherter Stand mit Nachricht. Die Historie ist eine Kette von Commits.
+- **Zweig (Branch) ★:** deine eigene Linie von Commits. Du änderst dort etwas, ohne `main` anzufassen, die gemeinsame Version.
+- **Pull Request (PR) ★:** die Anfrage, deinen Branch in `main` zu übernehmen. Andere prüfen ihn, und automatische Prüfungen laufen.
+- **Diff ★:** die Liste der Änderungen: rot = entfernt, grün = hinzugefügt. **Diffs zu lesen ist deine wichtigste Fähigkeit.**
+- **CI ★:** automatische Prüfungen, die bei jedem PR laufen (Typprüfung, Tests).
+- **Zusammenführen (Merge) ★:** dein Branch wird Teil von `main`. Bei uns wird ein Merge in `main` in die Produktion ausgeliefert.
 
-## Step 1: Learn Git Branching (about 1.5 hours)
+## Schritt 1: Learn Git Branching (ca. 1,5 Stunden)
 
-Do the first two levels of [Learn Git Branching](https://learngitbranching.js.org): "Introduction Sequence" and "Ramping Up". It is a visual game. You type simple Git commands and see the commit graph change. Skip the advanced levels.
+Mach die ersten zwei Levels von [Learn Git Branching](https://learngitbranching.js.org): „Introduction Sequence“ und „Ramping Up“. Das ist ein visuelles Spiel. Du tippst einfache Git-Befehle und siehst, wie sich der Commit-Graph verändert. Die Seite ist auf Englisch, aber die Texte sind kurz. Bei Fragen hilft Claude: „Erkläre mir das auf Deutsch.“ Die fortgeschrittenen Levels überspringst du.
 
-## Step 2: Read a real diff (1 hour)
+## Schritt 2: Einen echten Diff lesen (1 Stunde)
 
-1. In the repo, run `git log --oneline -10` and pick a recent commit.
-2. Run `git show <commit>` or open the PR on GitHub and click "Files changed".
-3. Ask Claude: "Explain this diff in simple English. What did it change and why? Which lines matter most?"
-4. Then read the diff again yourself and write 3 sentences about it.
+1. Führe im Repo `git log --oneline -10` aus und such dir einen aktuellen Commit aus.
+2. Führe `git show <commit>` aus oder öffne den PR auf GitHub und klick auf „Files changed“.
+3. Frag Claude: „Erkläre mir diesen Diff in einfachem Deutsch. Was wurde geändert und warum? Welche Zeilen sind am wichtigsten?“
+4. Lies den Diff danach noch einmal selbst und schreib 3 Sätze dazu.
 
-Do this for three different PRs: a small one, a bug fix and a new feature.
+Mach das für drei verschiedene PRs: einen kleinen, einen Bugfix und ein neues Feature.
 
-## Step 3: Your first PR (2 hours)
+## Schritt 3: Dein erster PR (2 Stunden)
 
-Make a small change that cannot break anything, for example a typo in a document under `docs/`.
+Mach eine kleine Änderung, die nichts kaputt machen kann, zum Beispiel einen Tippfehler in einem Dokument unter `docs/`.
 
-1. Ask Claude: "Create a branch, commit this change, and open a **draft** pull request." Always use a **draft** first.
-2. Open the PR on GitHub. Find the "Files changed" tab. Read your diff.
-3. Look at the checks at the bottom. Which ones ran? Which are green or red? (In our repo, draft PRs run no CI. CI runs when the PR is marked ready.)
-4. Ask your mentor to leave one review comment. Answer it.
+1. Sag Claude: „Erstelle einen Branch, committe diese Änderung und öffne einen **Draft**-Pull-Request.“ Nimm immer zuerst einen **Entwurf (Draft)**.
+2. Öffne den PR auf GitHub. Such den Tab „Files changed“. Lies deinen Diff.
+3. Schau dir unten die Prüfungen (Checks) an. Welche sind gelaufen? Welche sind grün, welche rot? (Bei uns laufen für Draft-PRs keine CI-Prüfungen. Die CI läuft, wenn der PR als „ready“ markiert wird.)
+4. Bitte deinen Mentor um einen Review-Kommentar. Beantworte ihn.
 
-## Our rules to remember
+## Unsere Regeln
 
-- Every PR needs a ticket reference in the title or branch name. Your mentor tells you the format.
-- A draft PR costs nothing. "Ready for review" starts the full CI, which is slow and shared.
-- Never use `--no-verify` or skip checks.
-- Never merge by yourself at the start. Your mentor decides.
+- Jeder PR braucht eine Ticket-Referenz im Titel oder im Branch-Namen. Dein Mentor sagt dir das Format.
+- Ein Draft-PR kostet nichts. „Ready for review“ startet die komplette CI, die langsam ist und von allen geteilt wird.
+- Benutze nie `--no-verify` und überspringe keine Prüfungen.
+- Merge am Anfang nie selbst. Dein Mentor entscheidet.
 
-## Done when
+## Fertig, wenn
 
-- [ ] You can explain commit, branch, diff, PR and CI in your own words.
-- [ ] You opened a draft PR and can explain every changed line.
-- [ ] You know where to see whether the checks are green.
+- [ ] Du kannst Commit, Branch, Diff, PR und CI mit eigenen Worten erklären.
+- [ ] Du hast einen Draft-PR geöffnet und kannst jede geänderte Zeile erklären.
+- [ ] Du weißt, wo du siehst, ob die Prüfungen grün sind.

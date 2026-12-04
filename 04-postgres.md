@@ -1,44 +1,46 @@
-# 04 Postgres basics (week 4, light version)
+# 04 Postgres-Grundlagen (Woche 4, Light-Version)
 
-**Goal:** read and write simple SQL ★, understand how tables connect, and answer a question with a query. You will use SQL in the project, so keep this chapter short.
+**Ziel:** Du liest und schreibst einfaches SQL ★, verstehst, wie Tabellen zusammenhängen, und beantwortest eine Frage mit einer Abfrage (Query). Du brauchst SQL im Projekt, also halte dieses Kapitel kurz.
 
-## Step 1: SQL basics (about 4 hours)
+## Schritt 1: SQL-Grundlagen (ca. 4 Stunden)
 
-Choose one:
+Wähle eines:
 
-- [Coddy PostgreSQL course](https://coddy.tech/landing/postgresql): browser-based, free tier allows a few lessons per day. Do the first section (basic queries) and the joins lessons.
-- [freeCodeCamp PostgreSQL tutorial](https://classcentral.com/course/freecodecamp-postgresql-tutorial-for-beginners-261153): free video course.
+- [Coddy PostgreSQL-Kurs](https://coddy.tech/landing/postgresql): im Browser, die kostenlose Stufe erlaubt ein paar Lektionen pro Tag. Mach den ersten Abschnitt (einfache Abfragen) und die Lektionen zu Joins. Der Kurs ist auf Englisch.
+- [freeCodeCamp PostgreSQL-Tutorial](https://classcentral.com/course/freecodecamp-postgresql-tutorial-for-beginners-261153): kostenloser Videokurs, auf Englisch, mit englischen Untertiteln.
 
-What you need: `SELECT`, `WHERE`, `ORDER BY`, `LIMIT`, `JOIN`, `GROUP BY` with `COUNT`, `INSERT`, `UPDATE`, `DELETE`.
+Bei Verständnisproblemen hilft Claude: „Erkläre mir das auf Deutsch.“
 
-## Step 2: The ideas behind the syntax
+Was du brauchst: `SELECT`, `WHERE`, `ORDER BY`, `LIMIT`, `JOIN`, `GROUP BY` mit `COUNT`, `INSERT`, `UPDATE`, `DELETE`.
 
-- **Table:** rows and columns. One row is one thing (one child).
-- **Primary key ★:** a column that identifies each row (`id`).
-- **Foreign key ★:** a column that points to another table. `children.household_id` points to `households.id`. The database refuses a child that points to a household that does not exist.
-- **Constraint:** a rule the database enforces (`NOT NULL`, `CHECK`, `UNIQUE`). The database is the last guard. It protects the data even if the app has a bug.
-- **Index:** like the index of a book. It makes lookups fast.
-- **Transaction:** several changes that all succeed or all fail together.
+## Schritt 2: Die Ideen hinter der Syntax
 
-## Step 3: Practice with Claude, on local data only
+- **Tabelle (Table):** Zeilen und Spalten. Eine Zeile ist eine Sache (ein Kind).
+- **Primärschlüssel (Primary Key) ★:** eine Spalte, die jede Zeile eindeutig macht (`id`).
+- **Fremdschlüssel (Foreign Key) ★:** eine Spalte, die auf eine andere Tabelle zeigt. `children.household_id` zeigt auf `households.id`. Die Datenbank lehnt ein Kind ab, das auf einen Haushalt zeigt, den es nicht gibt.
+- **Regel (Constraint):** eine Regel, die die Datenbank erzwingt (`NOT NULL`, `CHECK`, `UNIQUE`). Die Datenbank ist die letzte Wache. Sie schützt die Daten, auch wenn die App einen Fehler hat.
+- **Index:** wie das Stichwortverzeichnis eines Buchs. Er macht das Suchen schnell.
+- **Transaktion (Transaction):** mehrere Änderungen, die alle gelingen oder alle scheitern.
 
-Ask a developer for a local database with fake data (the repo has a local setup). **Never connect to production for this chapter, and never paste real user data into Claude.**
+## Schritt 3: Üben mit Claude, nur mit lokalen Daten
 
-Then:
+Bitte einen Entwickler um eine lokale Datenbank mit Fake-Daten (das Repo hat ein lokales Setup). **Verbinde dich in diesem Kapitel nie mit der Produktion und füge nie echte Nutzerdaten in Claude ein.**
 
-1. Ask Claude: "List the tables in this database and explain each in one sentence." Read the answer, then check it with `\dt` and `\d table_name` in `psql`.
-2. Pick a product question, for example "How many accounts were created per month?" Write the query yourself first. Then ask Claude for its version and compare.
-3. Run both. Do they give the same result? If not, find out why.
+Dann:
 
-Mini glossary for `psql`: `\dt` lists tables, `\d name` describes a table, `\q` quits.
+1. Frag Claude: „Liste die Tabellen in dieser Datenbank auf und erkläre jede in einem Satz.“ Lies die Antwort und prüfe sie dann mit `\dt` und `\d table_name` in `psql`.
+2. Such dir eine Produktfrage aus, zum Beispiel „Wie viele Accounts wurden pro Monat angelegt?“ Schreib die Abfrage zuerst selbst. Lass dir dann Claudes Version geben und vergleiche.
+3. Führe beide aus. Kommt dasselbe heraus? Wenn nicht, finde heraus, warum.
 
-## Safety rules
+Kleines Glossar für `psql`: `\dt` listet Tabellen, `\d name` beschreibt eine Tabelle, `\q` beendet.
 
-- `SELECT` is safe. `UPDATE`, `DELETE`, `DROP` are not. On local fake data you may experiment. Anywhere else, ask first.
-- Always write `WHERE` on an `UPDATE` or `DELETE`. Without it the change affects every row.
+## Sicherheitsregeln
 
-## Done when
+- `SELECT` ist sicher. `UPDATE`, `DELETE`, `DROP` sind es nicht. Mit lokalen Fake-Daten darfst du experimentieren. Überall sonst fragst du vorher.
+- Schreib bei `UPDATE` oder `DELETE` immer ein `WHERE`. Ohne `WHERE` betrifft die Änderung jede Zeile.
 
-- [ ] You answered one real product question with a query you can explain.
-- [ ] You can say what a foreign key does and what happens if you delete a row that another row points to.
-- [ ] You know which commands are safe and which are not.
+## Fertig, wenn
+
+- [ ] Du hast eine echte Produktfrage mit einer Abfrage beantwortet, die du erklären kannst.
+- [ ] Du kannst sagen, was ein Fremdschlüssel tut und was passiert, wenn du eine Zeile löschst, auf die eine andere zeigt.
+- [ ] Du weißt, welche Befehle sicher sind und welche nicht.

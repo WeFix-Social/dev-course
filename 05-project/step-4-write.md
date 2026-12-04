@@ -1,46 +1,46 @@
-# Step 4: Write data 👀
+# Schritt 4: Daten schreiben (Write) 👀
 
-**Goal:** forms that create and change data, with validation. This is the step where security matters most.
+**Ziel:** Formulare, die Daten anlegen und ändern, mit Validierung. In diesem Schritt ist Sicherheit am wichtigsten.
 
-## Learn first (1 hour)
+## Erst lernen (1 Stunde)
 
-The [official Svelte tutorial](https://svelte.dev/tutorial), "Basic SvelteKit": form actions. Also read the [SvelteKit form actions page](https://svelte.dev/docs/kit/form-actions).
+Das [offizielle Svelte-Tutorial](https://svelte.dev/tutorial), „Basic SvelteKit“: Form Actions. Lies außerdem die [SvelteKit-Seite zu Form Actions](https://svelte.dev/docs/kit/form-actions).
 
-## What you need to understand
+## Das musst du verstehen
 
-- **Form action:** a function in `+page.server.ts` that receives a submitted form. It checks the input, writes to the database and returns either a success or an error.
-- **Validation at the boundary:** never trust what comes from the browser. Check every field on the server. Use a schema library such as [zod](https://zod.dev) or [valibot](https://valibot.dev) so the rules are written once.
-- **SQL injection ★:** an attacker types SQL into a text field. If the app glues text into a query, the attacker controls your database. **Parameterized queries stop this.** This is the most important security idea in the course.
-- **Two layers of rules:** the form gives friendly errors. The database constraints (step 2) are the safety net.
+- **Form Action:** eine Funktion in `+page.server.ts`, die ein abgeschicktes Formular bekommt. Sie prüft die Eingabe, schreibt in die Datenbank und gibt Erfolg oder Fehler zurück.
+- **Validierung an der Grenze (Validation at the boundary):** Vertraue nie dem, was aus dem Browser kommt. Prüfe jedes Feld auf dem Server. Nimm dafür eine Schema-Bibliothek wie [zod](https://zod.dev) oder [valibot](https://valibot.dev), damit die Regeln nur einmal geschrieben sind.
+- **SQL-Injection ★:** Ein Angreifer tippt SQL in ein Textfeld. Wenn die App Text in eine Abfrage klebt, kontrolliert der Angreifer deine Datenbank. **Parametrisierte Abfragen verhindern das.** Das ist die wichtigste Sicherheitsidee im Kurs.
+- **Zwei Ebenen von Regeln:** Das Formular gibt freundliche Fehlermeldungen. Die Constraints der Datenbank (Schritt 2) sind das Sicherheitsnetz.
 
-## Task for Claude
+## Aufgabe für Claude
 
 ```
-In my fall-tracker project add:
-1. A form on "/" to create a household (name, 2–100 characters).
-2. A form on "/households/[id]" to add a child (first name, birth date, not in the future).
-3. A form to change a document's status.
-Use SvelteKit form actions and validate on the server with zod. On invalid input, show the error next to the field and write nothing. All SQL uses parameters.
-Plan first. Then explain how your code protects against SQL injection, and show me the exact line.
+Füge meinem fall-tracker-Projekt hinzu:
+1. Ein Formular auf "/", um einen Haushalt anzulegen (name, 2–100 Zeichen).
+2. Ein Formular auf "/households/[id]", um ein Kind hinzuzufügen (first_name, birth_date, nicht in der Zukunft).
+3. Ein Formular, um den Status eines Dokuments zu ändern.
+Nimm SvelteKit Form Actions und validiere auf dem Server mit zod. Bei ungültiger Eingabe zeige den Fehler neben dem Feld und schreibe nichts. Alles SQL nutzt Parameter.
+Erst planen. Erkläre danach, wie dein Code vor SQL-Injection schützt, und zeig mir die genaue Zeile.
 ```
 
-## Check it yourself
+## Selbst prüfen
 
-1. Submit valid data. Check the new row in `psql`.
-2. Submit invalid data (empty name, 500 characters, a future birth date). You should see an error, and the database should have no new row.
-3. **Attack your own app:** type `Robert'); DROP TABLE children;--` as a household name. The name should be saved as plain text, and the table must still exist. Ask Claude to explain why this worked.
-4. Disable the server validation for a moment (ask Claude to comment it out). Does the database constraint still stop the bad data? Put it back.
-5. Check the diff for string concatenation in SQL.
+1. Schick gültige Daten ab. Prüfe die neue Zeile in `psql`.
+2. Schick ungültige Daten ab (leerer Name, 500 Zeichen, ein Geburtsdatum in der Zukunft). Du solltest einen Fehler sehen, und die Datenbank darf keine neue Zeile haben.
+3. **Greife deine eigene App an:** Tippe `Robert'); DROP TABLE children;--` als Namen eines Haushalts ein. Der Name sollte als normaler Text gespeichert werden, und die Tabelle muss noch existieren. Lass dir von Claude erklären, warum das funktioniert hat.
+4. Schalte die Server-Validierung kurz aus (lass Claude sie auskommentieren). Stoppt die Constraint der Datenbank die schlechten Daten trotzdem? Mach es wieder rückgängig.
+5. Prüfe den Diff auf zusammengesetzte Strings im SQL.
 
-## Review questions your mentor will ask 👀
+## Fragen, die dein Mentor beim Review stellt 👀
 
-- Where exactly is user input turned into SQL, and why is it safe?
-- What happens if the form check is skipped? Which layer catches it?
-- What does the user see when the database refuses something?
-- What happens if two people submit the same form at the same time?
+- Wo genau wird Nutzereingabe zu SQL, und warum ist das sicher?
+- Was passiert, wenn die Formularprüfung übersprungen wird? Welche Ebene fängt es ab?
+- Was sieht der Nutzer, wenn die Datenbank etwas ablehnt?
+- Was passiert, wenn zwei Leute gleichzeitig dasselbe Formular abschicken?
 
-## Done when
+## Fertig, wenn
 
-- [ ] All three forms work, with errors for invalid input.
-- [ ] The injection test did nothing harmful and you can explain why.
-- [ ] The mentor review of the PR is done.
+- [ ] Alle drei Formulare funktionieren, mit Fehlern bei ungültiger Eingabe.
+- [ ] Der Injection-Test hat nichts Schädliches getan, und du kannst erklären, warum.
+- [ ] Das Mentor-Review des PRs ist erledigt.

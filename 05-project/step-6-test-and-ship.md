@@ -1,61 +1,61 @@
-# Step 6: Test and ship 👀
+# Schritt 6: Testen und ausliefern (Test and ship) 👀
 
-**Goal:** protect the app with tests, run them automatically on every PR, and merge with a review.
+**Ziel:** Schütze die App mit Tests, lass sie bei jedem PR automatisch laufen und merge mit einem Review.
 
-## What you need to understand
+## Das musst du verstehen
 
-- **Unit test ★:** checks one small piece of logic. Fast. Example: the Kindergeld calculation.
-- **End-to-end (e2e) test ★:** a robot browser clicks through the real app. Slow, but it tests everything together. Playwright does this.
-- **CI ★ (continuous integration):** the checks run automatically for every PR. A red check is a stop sign.
-- **A good test fails when the code is wrong.** A test that never fails is useless.
+- **Unit-Test ★:** prüft ein kleines Stück Logik. Schnell. Beispiel: die Kindergeld-Berechnung.
+- **End-to-End-Test (e2e) ★:** Ein Roboter-Browser klickt sich durch die echte App. Langsam, aber er testet alles zusammen. Playwright macht das.
+- **CI ★ (Continuous Integration):** Die Prüfungen laufen bei jedem PR automatisch. Ein roter Check ist ein Stoppschild.
+- **Ein guter Test schlägt fehl, wenn der Code falsch ist.** Ein Test, der nie fehlschlägt, ist nutzlos.
 
-## Part A: Unit test for the calculation
-
-```
-Move the Kindergeld calculation into a plain function in src/lib/kindergeld.ts: (childCount, rateCents) => monthly total in cents.
-Add tests with `bun test`: 0 children, 1 child, 3 children, negative count (should throw), rate of 0 (should throw).
-Plan first.
-```
-
-Check it yourself: change the formula on purpose (for example `+` instead of `*`). The tests must go red. Change it back.
-
-## Part B: One e2e test
+## Teil A: Unit-Test für die Berechnung
 
 ```
-Add one Playwright test for the main flow: open "/", create a household "Testfamilie", open it, add a child, change a document status, and check that the list page shows the right numbers.
-The test must start from a clean seeded database. Plan first, and tell me how you make it reliable (no fixed waits).
+Verschiebe die Kindergeld-Berechnung in eine einfache Funktion in src/lib/kindergeld.ts: (childCount, rateCents) => monatliche Summe in Cent.
+Füge Tests mit `bun test` hinzu: 0 Kinder, 1 Kind, 3 Kinder, negative Anzahl (soll einen Fehler werfen), Satz 0 (soll einen Fehler werfen).
+Erst planen.
 ```
 
-Check it yourself: run it with the browser visible (`--headed`) once to watch it. Then break the app on purpose (for example rename a button) and see the test fail with a clear message.
+Selbst prüfen: Ändere die Formel absichtlich (zum Beispiel `+` statt `*`). Die Tests müssen rot werden. Ändere sie zurück.
 
-## Part C: CI with GitHub Actions
+## Teil B: Ein e2e-Test
 
 ```
-Add a GitHub Actions workflow .github/workflows/ci.yml that runs on every pull request:
-- start a Postgres 17 service
-- install with bun, run migrations, run the type check (`bun run check`), the unit tests, and the Playwright test
-Plan first. Explain every section of the file in simple English.
+Füge einen Playwright-Test für den Hauptablauf hinzu: "/" öffnen, einen Haushalt "Testfamilie" anlegen, ihn öffnen, ein Kind hinzufügen, den Status eines Dokuments ändern und prüfen, dass die Listenseite die richtigen Zahlen zeigt.
+Der Test muss mit einer sauberen, gesäten Datenbank starten. Plane zuerst und sag mir, wie du ihn zuverlässig machst (keine festen Wartezeiten).
 ```
 
-Check it yourself:
+Selbst prüfen: Führe ihn einmal mit sichtbarem Browser aus (`--headed`) und sieh zu. Mach dann die App absichtlich kaputt (zum Beispiel einen Button umbenennen) und sieh, wie der Test mit einer klaren Meldung fehlschlägt.
 
-1. Open a PR. Watch the Actions tab. Find where each step is.
-2. Push a commit that breaks a test. The check must go red. Read the log and find the failing line.
-3. Fix it and see it go green.
+## Teil C: CI mit GitHub Actions
 
-## Part D: Review and merge 👀
+```
+Füge einen GitHub-Actions-Workflow .github/workflows/ci.yml hinzu, der bei jedem Pull Request läuft:
+- einen Postgres-17-Service starten
+- mit bun installieren, Migrationen ausführen, den Type-Check (`bun run check`), die Unit-Tests und den Playwright-Test ausführen
+Erst planen. Erkläre jeden Abschnitt der Datei in einfachem Deutsch.
+```
 
-Your PR description in your own words: what the app does, what you learned, what you are unsure about. Your mentor reviews it. Answer every comment (do not just click "resolve").
+Selbst prüfen:
 
-## Final review questions 👀
+1. Öffne einen PR. Beobachte den Tab Actions. Finde, wo jeder Schritt steht.
+2. Pushe einen Commit, der einen Test kaputt macht. Der Check muss rot werden. Lies das Log und finde die fehlgeschlagene Zeile.
+3. Behebe es und sieh zu, wie er grün wird.
 
-- Which test would catch it if someone broke the calculation? Show me.
-- What happens in CI if the database does not start?
-- Where in this project is user input validated, and what is the second line of defence?
-- What would you do next if this were a real product?
+## Teil D: Review und Merge 👀
 
-## Done when
+Deine PR-Beschreibung in eigenen Worten: Was die App macht, was du gelernt hast, wobei du unsicher bist. Dein Mentor prüft sie. Beantworte jeden Kommentar (klick nicht einfach auf „Resolve“).
 
-- [ ] Unit tests and the e2e test pass locally and in CI, and you saw each one fail on purpose.
-- [ ] The PR is reviewed and merged by your mentor.
-- [ ] You can walk a colleague through the app and the PRs in 15 minutes.
+## Abschlussfragen 👀
+
+- Welcher Test würde es merken, wenn jemand die Berechnung kaputt macht? Zeig ihn mir.
+- Was passiert in CI, wenn die Datenbank nicht startet?
+- Wo in diesem Projekt werden Nutzereingaben validiert, und was ist die zweite Verteidigungslinie?
+- Was würdest du als Nächstes tun, wenn das ein echtes Produkt wäre?
+
+## Fertig, wenn
+
+- [ ] Unit-Tests und der e2e-Test laufen lokal und in CI durch, und du hast jeden einmal absichtlich fehlschlagen sehen.
+- [ ] Der PR ist geprüft und von deinem Mentor gemerged.
+- [ ] Du kannst einem Kollegen die App und die PRs in 15 Minuten erklären.

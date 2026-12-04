@@ -1,83 +1,83 @@
-# 03 Working with the Claude agent (week 3–4, the core chapter)
+# 03 Mit dem Claude-Agenten arbeiten (Woche 3–4, das Kernkapitel)
 
-**Goal:** give Claude good tasks, check its work properly, and know when to stop and ask a human.
+**Ziel:** Du gibst Claude gute Aufgaben, prüfst seine Arbeit richtig und weißt, wann du stehen bleibst und einen Menschen fragst.
 
-## The loop
+## Der Ablauf (Loop)
 
-Every task follows the same five steps.
+Jede Aufgabe folgt denselben fünf Schritten.
 
-1. **Describe** the problem and the result you expect.
-2. **Plan first.** Ask Claude for a plan before any code. Read it. Change it if it is wrong.
-3. **Let Claude implement.**
-4. **Read the diff.** Ask Claude to explain anything you do not understand.
-5. **Check it yourself:** run the app, look at the page or the data, run the tests.
+1. **Beschreibe** das Problem und das Ergebnis, das du erwartest.
+2. **Erst planen (Plan first).** Lass dir von Claude einen Plan zeigen, bevor er Code schreibt. Lies ihn. Ändere ihn, wenn er falsch ist.
+3. **Claude umsetzen lassen** (Implement).
+4. **Lies den Diff.** Lass dir alles erklären, was du nicht verstehst.
+5. **Prüfe selbst:** starte die App, schau dir die Seite oder die Daten an, führe die Tests aus.
 
-## How to ask (a good task)
+## Wie du fragst (eine gute Aufgabe)
 
-A good task has four parts:
+Eine gute Aufgabe hat vier Teile:
 
 ```
-Problem: On the household detail page, the "missing documents" count is wrong when a document has status "approved".
-Expected: Only documents with status "missing" are counted.
-Example: A household with 3 documents (1 missing, 1 received, 1 approved) shows 1, not 2.
-Please first show me a plan. Do not change any code yet.
+Problem: Auf der Detailseite eines Haushalts ist die Zahl der „fehlenden Dokumente“ falsch, wenn ein Dokument den Status „approved“ hat.
+Erwartet: Es werden nur Dokumente mit dem Status „missing“ gezählt.
+Beispiel: Ein Haushalt mit 3 Dokumenten (1 missing, 1 received, 1 approved) zeigt 1, nicht 2.
+Bitte zeig mir zuerst einen Plan. Ändere noch keinen Code.
 ```
 
-Bad tasks are vague: "Fix the counts" or "Make it better".
+Schlechte Aufgaben sind vage: „Repariere die Zahlen“ oder „Mach es besser“.
 
-## Plan, then code
+## Erst Plan, dann Code
 
-Ask for the plan, then check three things:
+Frag nach dem Plan und prüfe drei Dinge:
 
-- Does it touch only the files that make sense?
-- Does it include a test or a way to check the result?
-- Is there anything in the plan you do not understand? Ask.
+- Betrifft er nur die Dateien, die dazu passen?
+- Enthält er einen Test oder eine Möglichkeit, das Ergebnis zu prüfen?
+- Gibt es etwas im Plan, das du nicht verstehst? Frag nach.
 
-Then say: "OK, implement the plan."
+Dann sag: „OK, setz den Plan um.“
 
-## How to check the result
+## So prüfst du das Ergebnis
 
-- **Read the diff.** Is anything changed that you did not expect? Extra files? Deleted code?
-- **Run it.** Open the page. Click through the case. Try a wrong input.
-- **Check the data.** Look at the rows in the database (see chapter 04).
-- **Run the tests.** Use `bun test <name>` for the tests that matter for your change. Do not run everything.
-- **Break it on purpose.** Undo the fix and see the test go red. A test that stays green proves nothing.
+- **Lies den Diff.** Wurde etwas geändert, das du nicht erwartet hast? Zusätzliche Dateien? Gelöschter Code?
+- **Starte die App.** Öffne die Seite. Klick den Fall durch. Probier eine falsche Eingabe.
+- **Prüfe die Daten.** Schau dir die Zeilen in der Datenbank an (siehe Kapitel 04).
+- **Führe die Tests aus.** Nimm `bun test <name>` für die Tests, die zu deiner Änderung gehören. Lass nicht alles laufen.
+- **Mach es absichtlich kaputt.** Nimm die Korrektur zurück und schau, ob der Test rot wird. Ein Test, der grün bleibt, beweist nichts.
 
-Our repo has helpers: `/how` (explains how something works, read-only), `/review` (a reviewer checks your diff) and the `verify-app` skill (runs the app and drives it like a user). Ask your mentor to show them.
+Unser Repo hat Helfer: `/how` (erklärt, wie etwas funktioniert, nur lesend), `/review` (ein Reviewer prüft deinen Diff) und der Skill `verify-app` (startet die App und bedient sie wie ein Nutzer). Dein Mentor zeigt sie dir.
 
-## When Claude is wrong (it happens)
+## Wenn Claude falsch liegt (das passiert)
 
-Typical signs: it says "done" but nothing changed; it fixes the test instead of the code; it changes many unrelated files; it invents a function that does not exist.
+Typische Anzeichen: Er sagt „fertig“, aber nichts hat sich geändert. Er repariert den Test statt den Code. Er ändert viele unzusammenhängende Dateien. Er erfindet eine Funktion, die es nicht gibt.
 
-What to do: ask "Show me the exact lines where this is done." If it still looks wrong, start a new session with a clearer task. Do not keep arguing with a confused session.
+Was du tust: Frag „Zeig mir die genauen Zeilen, wo das gemacht wird.“ Wenn es immer noch falsch aussieht, starte eine neue Sitzung (Session) mit einer klareren Aufgabe. Diskutiere nicht mit einer verwirrten Sitzung weiter.
 
-## Stop and ask a human
+## Stehen bleiben und einen Menschen fragen
 
-Do not change these without a mentor. Ask Claude to explain, but let a developer decide:
+Ändere diese Dinge nicht ohne Mentor. Lass dir von Claude alles erklären, aber ein Entwickler entscheidet:
 
-- Login, roles, permissions (auth, RLS ★)
-- Database migrations ★ and changes to existing columns
-- Calculations (Rechner, Kindergeld amounts)
-- Anything touching real user data. **Never paste real personal data into a Claude session.** Real data is read only through our approved worker (see the repo rule `pii-requesty.md`).
-- Deleting files
-- Production (deploys, production database)
+- Login, Rollen, Berechtigungen (Auth, RLS ★)
+- Datenbank-Migrationen ★ und Änderungen an bestehenden Spalten
+- Berechnungen (Rechner, Kindergeld-Beträge)
+- Alles, was echte Nutzerdaten berührt. **Füge nie echte personenbezogene Daten in eine Claude-Sitzung ein.** Echte Daten werden nur über unseren freigegebenen Worker gelesen (siehe die Repo-Regel `pii-requesty.md`).
+- Dateien löschen
+- Produktion (Deployments, Produktionsdatenbank)
 
-## Our workflow (short)
+## Unser Ablauf (kurz)
 
-`/do` → Claude plans and builds → draft PR → review → CI → `/shipit` → production. Your mentor will walk you through it once. You do not need to learn every command now.
+`/do` → Claude plant und baut → Draft-PR → Review → CI → `/shipit` → Produktion. Dein Mentor geht ihn einmal mit dir durch. Du musst jetzt nicht jeden Befehl lernen.
 
-## Practice: your first real ticket
+## Übung: dein erstes echtes Ticket
 
-Your mentor picks a tiny ticket, for example a text change or a label. Then:
+Dein Mentor sucht ein winziges Ticket aus, zum Beispiel eine Textänderung oder ein Label. Dann:
 
-1. Write the task in the four-part format above.
-2. Ask for a plan. Read it.
-3. Let Claude implement it. Read the diff and write a 3-sentence summary.
-4. Run the app and look at the change.
-5. Open a draft PR (chapter 02). Your mentor reviews it 👀.
+1. Schreib die Aufgabe im Vier-Teile-Format von oben.
+2. Lass dir einen Plan zeigen. Lies ihn.
+3. Lass Claude umsetzen. Lies den Diff und schreib eine Zusammenfassung in 3 Sätzen.
+4. Starte die App und schau dir die Änderung an.
+5. Öffne einen Draft-PR (Kapitel 02). Dein Mentor prüft ihn 👀.
 
-## Done when
+## Fertig, wenn
 
-- [ ] One tiny ticket went from your task description to a merged PR.
-- [ ] You can name three situations where you stop and ask a human.
-- [ ] You can describe the five-step loop without looking.
+- [ ] Ein winziges Ticket ist von deiner Aufgabenbeschreibung bis zu einem gemergten PR gekommen.
+- [ ] Du kannst drei Situationen nennen, in denen du stehen bleibst und einen Menschen fragst.
+- [ ] Du kannst die fünf Schritte des Ablaufs ohne Spicken beschreiben.

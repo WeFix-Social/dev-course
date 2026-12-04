@@ -1,45 +1,47 @@
-# Dev course: working with code and the Claude agent
+# Dev-Kurs: Arbeiten mit Code und dem Claude-Agenten
 
-A self-study course for colleagues who know our platform but are not developers. It teaches enough to read, steer and check what the Claude agent writes. It is not a course to become a full-time developer.
+Ein Selbstlernkurs für Kolleginnen und Kollegen, die unsere Plattform kennen, aber keine Entwickler sind. Er bringt dir genug bei, um zu lesen, zu steuern und zu prüfen, was der Claude-Agent schreibt. Er macht dich nicht zum Vollzeit-Entwickler.
 
-**Language:** the text is written in simple English. Words with a ★ are explained in German in the [glossary](./glossary.md). If anything is unclear, paste it into Claude and ask: "Explain this in simple German, with an example."
+**Sprache:** Der Kurs ist auf Deutsch. Englische Fachbegriffe stehen in Klammern und im [Glossar](./glossary.md), weil du sie in Code, Docs und Fehlermeldungen brauchst. Wörter mit ★ sind im Glossar erklärt. Wenn etwas unklar ist, kopiere es in Claude und frag: „Erkläre mir das in einfachem Deutsch, mit einem Beispiel.“
 
-## How the course works
+## So funktioniert der Kurs
 
-- **Text first.** Every chapter is written and interactive. Videos are optional extras.
-- **Every chapter ends with something you make**, not a quiz.
-- **Claude is your tutor from day one.** Ask it to explain anything. There are no stupid questions.
-- **You learn by checking Claude's work.** In the project you will not type most code yourself. You will read it, explain it, run it and break it on purpose.
-- **Time:** about 5–6 hours per week for 6 weeks. The pace is flexible.
-- **A mentor** (a developer on the team) does the setup with you and reviews your work at three points (marked 👀 below).
+- **Erst Text.** Jedes Kapitel ist geschrieben und zum Mitmachen. Videos sind optionale Extras.
+- **Jedes Kapitel endet mit etwas, das du selbst machst**, nicht mit einem Quiz.
+- **Claude ist vom ersten Tag an dein Tutor.** Lass dir alles erklären. Es gibt keine dummen Fragen.
+- **Du lernst, indem du Claudes Arbeit prüfst.** Im Projekt tippst du den meisten Code nicht selbst. Du liest ihn, erklärst ihn, startest ihn und machst ihn absichtlich kaputt.
+- **Zeit:** etwa 5–6 Stunden pro Woche, 6 Wochen lang. Das Tempo ist flexibel.
+- **Ein Mentor** (ein Entwickler aus dem Team) macht mit dir das Setup und prüft deine Arbeit an drei Stellen (unten mit 👀 markiert).
 
-## Overview
+## Überblick
 
-| Week | Chapter | You make |
+| Woche | Kapitel | Du erstellst |
 | --- | --- | --- |
-| Before | [00 Setup (Windows)](./00-setup.md) | A running development environment on Windows |
-| 1–2 | [01 TypeScript](./01-typescript.md) | Finished exercises, one explained type error |
-| 3 | [02 Git and GitHub](./02-git-github.md) | A draft pull request you can explain line by line |
-| 3 | [03 Working with the Claude agent](./03-working-with-claude.md) | One tiny change, from ticket to merge |
-| 4 | [04 Postgres basics](./04-postgres.md) | A product question answered with a query |
-| 4–6 | [05 Project: Fall-Tracker](./05-project/README.md) | A small web app with a database, tests and CI |
-| After | [06 Bridge to our real repo](./06-bridge-to-our-repo.md) | A written comparison |
+| Vorher | [00 Setup (Windows)](./00-setup.md) | Eine laufende Entwicklungsumgebung auf Windows |
+| 1–2 | [01 TypeScript](./01-typescript.md) | Fertige Übungen, einen erklärten Typfehler |
+| 3 | [02 Git und GitHub](./02-git-github.md) | Einen Entwurfs-Pull-Request, den du Zeile für Zeile erklären kannst |
+| 3 | [03 Arbeiten mit dem Claude-Agenten](./03-working-with-claude.md) | Eine kleine Änderung, vom Ticket bis zum Merge |
+| 4 | [04 Postgres-Grundlagen](./04-postgres.md) | Eine Produktfrage, beantwortet mit einer Abfrage |
+| 4–6 | [05 Projekt: Fall-Tracker](./05-project/README.md) | Eine kleine Web-App mit Datenbank, Tests und CI |
+| Danach | [06 Brücke zu unserem echten Repo](./06-bridge-to-our-repo.md) | Einen schriftlichen Vergleich |
 
-Mentor: see [mentor-notes.md](./mentor-notes.md).
+Mentor: siehe [mentor-notes.md](./mentor-notes.md).
 
-## Free resources used
+## Verwendete kostenlose Ressourcen
 
-- [Total TypeScript: Beginner's TypeScript](https://www.totaltypescript.com/tutorials/beginners-typescript) (interactive, free)
-- [javascript.info](https://javascript.info) (optional JavaScript basics, text)
-- [Learn Git Branching](https://learngitbranching.js.org) (visual game)
-- [Coddy PostgreSQL course](https://coddy.tech/landing/postgresql) (browser, free tier limits lessons per day)
-- [Official Svelte tutorial](https://svelte.dev/tutorial) (interactive, free)
-- The [PostgreSQL docs](https://www.postgresql.org/docs/current/tutorial.html) and [SvelteKit docs](https://svelte.dev/docs/kit) as reference
+Die meisten Ressourcen sind auf Englisch. Claude kann dir beim Lesen helfen.
 
-Check each link before you start. Pages and prices change.
+- [Total TypeScript: Beginner's TypeScript](https://www.totaltypescript.com/tutorials/beginners-typescript) (interaktiv, kostenlos)
+- [javascript.info](https://javascript.info) (optionale JavaScript-Grundlagen, Text)
+- [Learn Git Branching](https://learngitbranching.js.org) (visuelles Spiel)
+- [Coddy PostgreSQL-Kurs](https://coddy.tech/landing/postgresql) (im Browser, im kostenlosen Tarif gibt es pro Tag nur ein paar Lektionen)
+- [Offizielles Svelte-Tutorial](https://svelte.dev/tutorial) (interaktiv, kostenlos)
+- Die [PostgreSQL-Doku](https://www.postgresql.org/docs/current/tutorial.html) und die [SvelteKit-Doku](https://svelte.dev/docs/kit) zum Nachschlagen
 
-## The three golden habits
+Prüfe jeden Link, bevor du anfängst. Seiten und Preise ändern sich.
 
-1. **Read the diff.** Never accept a change you cannot explain in one paragraph.
-2. **Check it yourself.** Run the app. Look at the data. Tests passing is not enough.
-3. **Break it on purpose.** If a test never fails, it proves nothing.
+## Die drei goldenen Gewohnheiten
+
+1. **Lies den Diff.** Übernimm nie eine Änderung, die du nicht in einem Absatz erklären kannst.
+2. **Prüfe selbst.** Starte die App. Sieh dir die Daten an. Grüne Tests allein reichen nicht.
+3. **Mach es absichtlich kaputt.** Ein Test, der nie fehlschlägt, beweist nichts.
