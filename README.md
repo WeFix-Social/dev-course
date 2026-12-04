@@ -17,7 +17,7 @@ A self-study course for colleagues who know our platform but are not developers.
 
 | Week | Chapter | You make |
 | --- | --- | --- |
-| Before | [00 Setup](./00-setup.md) | A running development environment |
+| Before | [00 Setup (Windows)](./00-setup.md) | A running development environment on Windows |
 | 1–2 | [01 TypeScript](./01-typescript.md) | Finished exercises, one explained type error |
 | 3 | [02 Git and GitHub](./02-git-github.md) | A draft pull request you can explain line by line |
 | 3 | [03 Working with the Claude agent](./03-working-with-claude.md) | One tiny change, from ticket to merge |
