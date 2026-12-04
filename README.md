@@ -45,3 +45,7 @@ Prüfe jeden Link, bevor du anfängst. Seiten und Preise ändern sich.
 1. **Lies den Diff.** Übernimm nie eine Änderung, die du nicht in einem Absatz erklären kannst.
 2. **Prüfe selbst.** Starte die App. Sieh dir die Daten an. Grüne Tests allein reichen nicht.
 3. **Mach es absichtlich kaputt.** Ein Test, der nie fehlschlägt, beweist nichts.
+
+## Lizenz
+
+Dieser Kurs steht unter der Lizenz [Creative Commons Namensnennung 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.de). Du darfst ihn teilen und verändern, auch kommerziell, wenn du WeFix-Social als Quelle nennst und Änderungen kenntlich machst. Der volle Text steht in [LICENSE](./LICENSE).
