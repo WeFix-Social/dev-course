@@ -22,7 +22,19 @@ Bei jedem Befehl steht, welches Terminal du nimmst. Wenn ein Befehl mit „comma
 - Mindestens 16 GB Arbeitsspeicher (RAM) sind bequem. Mit 8 GB geht es, kann aber mit Docker langsam sein.
 - Etwa 20 GB freier Speicherplatz.
 - **Virtualisierung muss an sein** (eine BIOS/UEFI-Einstellung, meist schon aktiv). Prüfen: Task-Manager → Leistung → CPU → „Virtualisierung: Aktiviert“ (Virtualization: Enabled). Steht dort „Deaktiviert“, frag deinen Mentor oder die IT.
-- Dein Mentor hat dir gegeben: einen Claude-Zugang, eine Einladung in unsere GitHub-Organisation und die Adresse des Repos.
+- Dein Mentor gibt dir einen Claude-Zugang und die Adresse des Repos. Die Einladung in unsere GitHub-Organisation bekommst du, nachdem du in Schritt 0 dein GitHub-Konto angelegt und ihm deinen Nutzernamen geschickt hast.
+
+## Schritt 0: GitHub-Konto anlegen (falls du noch keins hast)
+
+GitHub ist die Plattform, auf der unser Code liegt. Dieser Schritt geht im Windows-Browser, du brauchst dafür noch nichts zu installieren. Wenn du schon ein Konto hast, überspring die Punkte 1–3, mach aber Punkt 4 und 5.
+
+1. Öffne [github.com/signup](https://github.com/signup) und gib deine E-Mail-Adresse ein. Nimm eine Adresse, auf die du jederzeit zugreifen kannst. Ob du deine Firmen-Adresse oder eine private nimmst, klärst du vorher mit deinem Mentor. Du kannst später weitere Adressen hinzufügen.
+2. Wähle ein Passwort und einen **Nutzernamen** (Username). Der Nutzername ist öffentlich sichtbar und taucht in jedem Commit auf. Nimm etwas Schlichtes und Professionelles, zum Beispiel Vorname-Nachname. Ändern geht später, ist aber lästig.
+3. Löse die Rätselaufgabe („Verify your account“), und gib den Code ein, den GitHub dir per E-Mail schickt. Beim Fragebogen („Welcome to GitHub“) kannst du alles überspringen („Skip personalization“). Wähle den **kostenlosen** Tarif (Free).
+4. **Zwei-Faktor-Anmeldung (2FA, two-factor authentication) einschalten.** Das schützt dein Konto und ist für den Zugriff auf unsere Organisation wichtig. Gehe auf dein Profilbild → **Settings** (Einstellungen) → **Password and authentication** → **Two-factor authentication** → **Enable**. Am einfachsten ist eine Authenticator-App auf dem Handy (zum Beispiel Microsoft Authenticator oder Google Authenticator): QR-Code scannen, den 6-stelligen Code eingeben. **Speichere die Wiederherstellungscodes (Recovery codes)** an einem sicheren Ort, zum Beispiel im Passwortmanager. Ohne sie kommst du nicht mehr ins Konto, wenn das Handy weg ist.
+5. **Schick deinem Mentor deinen Nutzernamen.** Er lädt dich in unsere GitHub-Organisation ein. Du bekommst eine E-Mail mit einem Link. Klick darauf und nimm die Einladung an („Join WeFix-Social“). Prüfe danach, dass du unser Repo siehst.
+
+Wichtig: Dein GitHub-Profil ist öffentlich. Schreib nichts Privates hinein.
 
 ## Schritt 1: WSL und Ubuntu installieren (PowerShell)
 
@@ -111,7 +123,7 @@ Schließe das Terminal und öffne es neu, dann führe `claude --version` aus. Di
 
 ## Schritt 6: Mit GitHub verbinden
 
-Wir nutzen einen SSH-Schlüssel (SSH key ★), damit GitHub deinen Rechner erkennt. Im **Ubuntu**-Terminal:
+Wir nutzen einen SSH-Schlüssel (SSH key ★), damit GitHub deinen Rechner erkennt. Nimm in den Befehlen unten dieselbe E-Mail-Adresse wie bei deinem GitHub-Konto. Im **Ubuntu**-Terminal:
 
 ```bash
 ssh-keygen -t ed25519 -C "du@example.com"
@@ -189,6 +201,7 @@ Wenn du länger als 15 Minuten feststeckst, kopiere die komplette Fehlermeldung 
 
 ## Fertig, wenn
 
+- [ ] Du hast ein GitHub-Konto mit eingeschalteter Zwei-Faktor-Anmeldung, und du siehst unser Repo in der Organisation.
 - [ ] `wsl -l -v` zeigt Ubuntu, VERSION 2.
 - [ ] In Ubuntu funktionieren alle vier: `git --version`, `docker run --rm hello-world`, `bun --version`, `claude --version`.
 - [ ] `ssh -T git@github.com` begrüßt dich mit deinem Namen.
