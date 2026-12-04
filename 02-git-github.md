@@ -36,7 +36,7 @@ Make a small change that cannot break anything, for example a typo in a document
 
 ## Our rules to remember
 
-- Every PR needs a ticket number (`WEF-1234`) in the title or branch name.
+- Every PR needs a ticket reference in the title or branch name. Your mentor tells you the format.
 - A draft PR costs nothing. "Ready for review" starts the full CI, which is slow and shared.
 - Never use `--no-verify` or skip checks.
 - Never merge by yourself at the start. Your mentor decides.
